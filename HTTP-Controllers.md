@@ -1,5 +1,3 @@
-**Controllers**
-
 **Controllers asynchronously handle the HTTP requests and give a response to the client.**
 
 They can deal with four HTTP methods, GET, POST, PUT and DELETE, each one will be canalized into its respective function: handle_get(http_request), handle_post(http_request), handle_put( http_request) and handle_delete(http_request).
