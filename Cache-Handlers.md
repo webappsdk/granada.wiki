@@ -60,4 +60,4 @@ Code example:
 
 **Reference documentation**
 
-[Cache Handler Reference Documentation](http://192.168.1.9/documents/granada/doc/html/classgranada_1_1cache_1_1CacheHandler.html)
+[Cache Handler Reference Documentation](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1cache_1_1CacheHandler.html)
