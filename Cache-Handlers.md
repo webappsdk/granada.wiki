@@ -1,4 +1,4 @@
-Cache handlers are used to deal with data.
+Cache handlers are used to store and retrieve data.
 
 Included in granada/cache/
 
