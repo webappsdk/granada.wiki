@@ -2,7 +2,7 @@ Cache handlers are used to store and retrieve data.
 
 Included in granada/cache/
 
-Drivers implement CacheHandler interface, they give us an interface to manage data and store it in different supports. Originally used to store session data, but they can be use for other purposes.
+Drivers implement CacheHandler interface, they give us an interface to manage data and store it in different supports. Originally used to store session data, but they can be used for other purposes.
 
 
 **MapCacheDriver** : Stores data in a map in form of key-value pair.
