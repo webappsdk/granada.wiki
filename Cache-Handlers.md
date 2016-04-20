@@ -6,7 +6,6 @@ Drivers implement CacheHandler interface, they give us an interface to manage da
 
 
 **MapCacheDriver** : Stores data in a map in form of key-value pair
-
 **SharedMapCacheDriver**: Stores data in a map, is multi-thread safe and is done for being shared between all users, it stores data in form of sets of key-value pairs.
 
 **RedisCacheDriver**: Stores data using Redis data structure server in form of key-value pair or sets of key-value pairs.
