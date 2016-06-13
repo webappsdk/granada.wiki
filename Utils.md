@@ -47,3 +47,7 @@ String utils
 Utils for trim and split strings.
 
 [String Utils Reference Documentation](https://cookinapps.io/documents/granada/doc/html/namespacegranada_1_1util_1_1string.html)
+
+Vector utils
+------------
+[Vector Utils Reference Documentation](https://cookinapps.io/documents/granada/doc/html/namespacegranada_1_1util_1_1vector.html)
