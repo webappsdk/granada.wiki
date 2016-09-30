@@ -411,7 +411,7 @@ if (math_sum_plugin-&gt;GetScript().empty()){
 Plug-in Handler Class Reference: [granada::plugin::PluginHandler](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1plugin_1_1_plugin_handler.html) 
 
 #### Sending messages to plug-ins
-Plug-ins can send and recieve messages.
+Plug-ins can send and receive messages.
 
 <pre>
 // build a list with the destination ids. If the array is empty,
