@@ -35,7 +35,7 @@
 ## An Introduction to the Event-Driven C++ Plug-in Framework
 What is presented here is an implementation of a server side plug-in framework in C++ using JavaScript as script language. It is built on top of Microsoft C++ REST SDK and used Mozilla's JavaScript engine Spider Monkey as JavaScript interpreter.
 
-This is an event-driven framework: Plug-ins listen to events. When an event is fired via an by a remote client or by the server application the plug-ins listening to that event run and return a response. The response is returned to the client or the server application. Plug-ins can communicate. And even if the logic is based on events, a plug-in can be run using its id. Plug-ins can extend other plug-ins.
+This is an event-driven framework: Plug-ins listen to events. When an event is fired by a remote client or by the server application the plug-ins listening to that event run and return a response. The response is returned to the client or the server application. Plug-ins can communicate. And even if the logic is based on events, a plug-in can be run using its id. Plug-ins can extend other plug-ins.
 
 ## Requirements
 - [C++ REST SDK](https://github.com/Microsoft/cpprestsdk)
