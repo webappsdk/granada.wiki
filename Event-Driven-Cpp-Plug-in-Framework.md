@@ -318,6 +318,16 @@ std::shared_ptr&lt;granada::plugin::Plugin&gt; plugin = plugin_handler.GetPlugin
 </pre>
 
 #### Events: add event listener, fire event, remove event listeners
+
+Make a plug-in listen to an event:
+
+<pre>
+// the three plug-ins will run on "calculate" event.
+plugin_handler.AddEventListener("calculate", "math.sum")
+plugin_handler.AddEventListener("calculate", "math.multiplication")
+plugin_handler.AddEventListener("calculate", "math.square")
+</pre>
+
 At this point we can **fire** *events* that will load and run plug-ins:
 
 <pre>
@@ -390,10 +400,6 @@ List of native events:
 | plugin-add-after, plugin.id-add-after | Fired after a plug-in is added to the Plug-in Handler. |
 | plugin-remove-before, plugin-remove-after, plugin.id-remove-before, plugin.id-remove-after | Fired before/after a plug-in is removed. |
 | plugin.id-before, plugin.id-in-process and plugin.id-after | When a plug-in is executed tree events are fired, before the run, during and after id of the plug-in + -before/-in-process/-after. |
-
-Make a plug-in listen to an event:
-
-<pre>plugin_handler.AddEventListener("calculate-sum", "math.sum")</pre>
 
 Remove event listeners:
 
