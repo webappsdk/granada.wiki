@@ -483,7 +483,7 @@ Plug-in Handler can be configured writing properties in the *server.conf* file.
 | plugin_allow_client_to_send_messages | True if clients are allowed to send messages to server plug-ins remotely via HTTP requests. False if not. | TRUE |
 | plugin_allow_client_to_run_commands | True if clients are allowed to run commands such as STOP or RESET Plug-in Handler remotely via HTTP requests. False if not. | TRUE |
 | plugin_publicfiles_directory | Where the public plug-ins repositories are. | publicfiles/plugins |
-| plugin_userfiles_directory | Where the private repositories are. | &#123;&#123;user.directory&#125;&#12;/plugins |
+| plugin_userfiles_directory | Where the private repositories are. &#123;&#123;user.directory&#125;&#125; will be replaced by the value of "user.directory" of the session "plugin.select" role | &#123;&#123;user.directory&#125;&#125;/plugins |
 
 To override a property just write in the *server.conf* file:
 
