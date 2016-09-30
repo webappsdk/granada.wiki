@@ -516,7 +516,7 @@ const std::shared_ptr&lt;granada::plugin::PluginHandler&gt;& plugin_handler = pl
 
 #### Killing the Plug-in Handler when closing a session
 
-We have explained that the plug-ins data is cached, what happen if the session timeouts? It will happen that the Plug-in data cached will remain there as garbage. To prevent this from happening we need to kill the Plug-in Handler on session close.
+We have explained that the plug-ins data is cached, what happens if the session timeouts? It will happen that the Plug-in data cached will remain there as garbage. To prevent this from happening we need to kill the Plug-in Handler on session close.
 
 <pre>
 // kill the plug-in handler on session close.
