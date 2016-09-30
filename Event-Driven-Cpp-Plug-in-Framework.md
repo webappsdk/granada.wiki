@@ -401,6 +401,10 @@ List of native events:
 | plugin-remove-before, plugin-remove-after, plugin.id-remove-before, plugin.id-remove-after | Fired before/after a plug-in is removed. |
 | plugin.id-before, plugin.id-in-process and plugin.id-after | When a plug-in is executed tree events are fired, before the run, during and after id of the plug-in + -before/-in-process/-after. |
 
+![C++ Plug-in framework basic flows](https://cookinapps.io/resources/img/cpp-plug-in-architecture-flow.png)
+
+*Firing events*
+
 Remove event listeners:
 
 <pre>
@@ -416,10 +420,6 @@ if (math_sum_plugin-&gt;GetScript().empty()){
 	plugin_handler.RemoveEventListeners(math_sum_plugin);
 }
 </pre>
-
-![C++ Plug-in framework basic flows](https://cookinapps.io/resources/img/cpp-plug-in-architecture-flow.png)
-
-*Firing events*
 
 #### Sending messages to plug-ins
 Plug-ins can send and receive messages.
