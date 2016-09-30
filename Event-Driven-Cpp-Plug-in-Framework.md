@@ -288,6 +288,10 @@ In order to consider a new added repository plug-in we need to reset the Plug-in
 #### Load events: Loading and adding plug-ins on events
 When a Plug-in Handler initializes, it does not physically loads the plug-ins of the repositories to the memory, thing that will have a cost, to prevent this from happening on Plug-in Handler initialization plug-ins of the repositories are pre-loaded: only their header and the paths to their configuration and to their script is cached in memory. **Loading and adding** a plug-in means that the content of the configuration and script files is cached in memory (or database or cache support) and that the *extensions* that involve the plug-in are applied. After being added a plug-in is able to run on events and can communicate with others.
 
+![Loading and adding Cpp plug-ins](https://cookinapps.io/resources/img/loading-cpp-plug-ins.png)
+
+*Adding plug-ins from repositories*
+
 Normally the plug-ins in the repositories have a *loader* in their *header* so the job of adding *load events* is automatically done when initializing the Plug-in Handler. Only plug-ins that have been "pre-loaded", repository plug-ins, can be loaded. The other plug-ins should be added directly.
 
 Make a plug-in load and be added when an event is fired:
@@ -407,8 +411,9 @@ if (math_sum_plugin-&gt;GetScript().empty()){
 }
 </pre>
 
+![C++ Plug-in framework basic flows](https://cookinapps.io/resources/img/cpp-plug-in-architecture-flow.png)
 
-Plug-in Handler Class Reference: [granada::plugin::PluginHandler](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1plugin_1_1_plugin_handler.html) 
+*Firing events*
 
 #### Sending messages to plug-ins
 Plug-ins can send and receive messages.
@@ -495,6 +500,7 @@ plugin_allow_client_to_fire_events=FALSE
 
 Example of *server.conf* file [here](https://github.com/webappsdk/granada/blob/master/examples/plugin-server/server.conf)
 
+Plug-in Handler Class Reference: [granada::plugin::PluginHandler](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1plugin_1_1_plugin_handler.html) 
 
 ## Linking a Plug-in Handler with a client session
 
