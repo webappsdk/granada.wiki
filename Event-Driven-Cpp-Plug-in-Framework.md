@@ -40,7 +40,7 @@ This is an event-driven framework: Plug-ins listen to events. When an event is f
 ## Requirements
 - [C++ REST SDK](https://github.com/Microsoft/cpprestsdk)
 - In the provided implementation plug-ins use JavaScript as scripting language, to interpret JavaScript Mozilla's JavaScript engine: Spider Monkey version 38 is required. [Link to the build documentation](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Build_Documentation)
-- If you decide to use Redis as data storage system, [Nekipelov redisclient C++ library](#https://github.com/nekipelov/redisclient) is needed, and of course [Redis](#redis.io).
+- If you decide to use Redis as data storage system, [Nekipelov redisclient C++ library](https://github.com/nekipelov/redisclient) is needed, and of course [Redis](redis.io).
 
 ## Example code
 [- C++ Plug-in Server Example](https://github.com/webappsdk/granada/tree/master/examples/plugin-server)
