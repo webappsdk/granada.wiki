@@ -43,7 +43,7 @@ This is an event-driven framework: Plug-ins listen to events. When an event is f
 - If you decide to use Redis as data storage system, [Nekipelov redisclient C++ library](https://github.com/nekipelov/redisclient) is needed, and of course [Redis](http://redis.io).
 
 ## Example code
-[- C++ Plug-in Server Example](https://github.com/webappsdk/granada/tree/master/examples/plugin-server)
+[- C++ Plug-in Server Example](https://github.com/webappsdk/granada/tree/master/Release/samples/granada/plugin-server)
 
 Use CMake to build the project. After doing a “make” two executables will be created in the same folder where the server.conf file is: The "plugin-server" executable will use maps for data storage and the other executable "plugin-server-redis" will use Redis as data storage system.
 
@@ -504,7 +504,7 @@ plugin_allow_client_to_fire_events=FALSE
 </pre>
 
 
-Example of *server.conf* file [here](https://github.com/webappsdk/granada/blob/master/examples/plugin-server/server.conf)
+Example of *server.conf* file [here](https://github.com/webappsdk/granada/blob/master/Release/samples/granada/plugin-server/server.conf)
 
 Plug-in Handler Class Reference: [granada::plugin::PluginHandler](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1plugin_1_1_plugin_handler.html) 
 
@@ -574,7 +574,7 @@ plugin_controller-&gt;open().wait();
 
 Notice how we pass a *Session Checkpoint* and a *Plug-in Factory* to the controller so we can further instantiate a given type of sessions and a given type of plug-ins in a generic way, benefiting from polymorphism.
 
-You have an example of Plug-in Controller code [here](https://github.com/webappsdk/granada/blob/master/examples/plugin-server/plugin-server.cc).
+You have an example of Plug-in Controller code [here](https://github.com/webappsdk/granada/blob/master/Release/samples/granada/plugin-server/plugin-server.cc).
 
 JSON format is used to communicate with the server.
 
