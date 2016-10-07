@@ -40,7 +40,7 @@ Properties are declared with a key and value separated by an = character.
 
 In the provided examples you will see that there is one "server.conf" file for configuring the application server.
 
-[Property file Reference Documentation](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1util_1_1file_1_1PropertyFile.html)
+[Property file Reference Documentation](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1util_1_1file_1_1_property_file.html)
 
 String utils
 ------------
