@@ -4,9 +4,6 @@ Included in granada/cache/
 
 Drivers implement CacheHandler interface, they give us an interface to manage data and store it in different supports. Originally used to store session data, but they can be used for other purposes.
 
-
-**MapCacheDriver** : Stores data in a map in form of key-value pair.
-
 **SharedMapCacheDriver**: Stores data in a map, is multi-thread safe and is done for being shared between all users, it stores data in form of sets of key-value pairs.
 
 **RedisCacheDriver**: Stores data using Redis data structure server in form of key-value pair or sets of key-value pairs.
@@ -60,4 +57,4 @@ Code example:
 
 **Reference documentation**
 
-[Cache Handler Reference Documentation](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1cache_1_1CacheHandler.html)
+[Cache Handler Reference Documentation](https://cookinapps.io/documents/granada/doc/html/classgranada_1_1cache_1_1_cache_handler.html)
