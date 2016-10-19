@@ -1,1 +1,0 @@
-Please read [Sessions in C++ REST SDK](https://cookinapps.io/2016/04/c++-rest-sdk-sessions/)
