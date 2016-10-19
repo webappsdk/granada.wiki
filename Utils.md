@@ -15,7 +15,7 @@
 
 ## Introduction
 
-Utils are a collection of classes and functions useful work with properties, files, strings, json, vector, time and memory.
+Utils are a collection of classes and functions useful to work with properties, files, strings, json, vector, time and memory.
 
 This functions are grouped in the namespace granada::util
 
