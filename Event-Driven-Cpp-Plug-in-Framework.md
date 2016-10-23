@@ -47,7 +47,14 @@ This is an event-driven framework: Plug-ins listen to events. When an event is f
 
 Use CMake to build the project. After doing a “make” two executables will be created in the same folder where the server.conf file is: The "plugin-server" executable will use maps for data storage and the other executable "plugin-server-redis" will use Redis as data storage system.
 
-In the CMakeList.txt of the example substitute {PATH_TO_MOZJS} by the real path to your mozjs library.
+In the CMakeList.txt of the example (Release/samples/granada/plugin-server/CMakeLists.txt) substitute the *include_directories* and *link_directories* paths by the real paths to your mozjs include and lib.
+
+You will have to have something like this:
+
+<pre>
+include_directories(/opt/mozjs-38.0.0/js/src/build_OPT.OBJ/dist/include)
+link_directories(/opt/mozjs-38.0.0/js/src/build_OPT.OBJ/dist/lib)
+</pre>
 
 After executing the server use a browser and type the URL: http://localhost to use the client application. You can configure the server modifying the “server.conf” file and restarting the server.
 
