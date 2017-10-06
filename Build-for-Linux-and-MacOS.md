@@ -10,6 +10,7 @@ sudo apt-get install g++ git make libboost-all-dev libssl-dev cmake
 </pre>
 
 Install SpiderMonkey dev library (for #include "jsapi.h")
+
 Find the package:
 
 <pre>
