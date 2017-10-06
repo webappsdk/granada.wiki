@@ -9,6 +9,19 @@ Install all the needed build tools and libraries:
 sudo apt-get install g++ git make libboost-all-dev libssl-dev cmake
 </pre>
 
+Install SpiderMonkey dev library (for #include "jsapi.h")
+Find the package:
+
+<pre>
+sudo apt list | grep libmozjs.*-dev
+</pre>
+
+Install it:
+
+<pre>
+sudo apt install libmozjs...
+</pre>
+
 clone casablanca repository:
 
 <pre>
