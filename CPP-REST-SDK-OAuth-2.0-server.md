@@ -453,10 +453,10 @@ Properties that can be configured and default values taken if no custom value is
 |oauth2_authorize_uri|Sub URI of authorization, example: authorize in that case the full URL for authorization will be my-domain.com/oauth2/authorize|auth|
 |oauth2_logout_uri|Sub URI of logout user from authorization server, example: logout in that case the full URL for authorization will be my-domain.com/oauth2/logout|logout|
 |oauth2_info_uri|Sub URI of info user from authorization server, example: info in that case the full URL for authorization will be my-domain.com/oauth2/info|info|
-|oauth2_authorizing_login_template|HTML to show in case the user is not already logged in our auth server,|default value in granada/http/oauth2/oauth2.templates|
-|oauth2_authorizing_message_template|Shown in case the user is already logged in our auth server, we don't ask the user it's credentials, instead we show one button for authorizing the client and another for denying authorization|default value in granada/http/oauth2/oauth2.templates|
-|oauth2_authorizing_error_template|Load error page, in case, the url is not well formed this HTML will show.|default value in granada/http/oauth2/oauth2.templates|
-|oauth2_logout_template|HTML will show if user manually logout from the auth server..|default value in granada/http/oauth2/oauth2.templates|
+|oauth2_authorizing_login_template|HTML to show in case the user is not already logged in our auth server,|default value in [granada/http/oauth2/oauth2.templates](https://github.com/webappsdk/granada/blob/master/Release/include/granada/http/oauth2/oauth2.templates)|
+|oauth2_authorizing_message_template|Shown in case the user is already logged in our auth server, we don't ask the user it's credentials, instead we show one button for authorizing the client and another for denying authorization|default value in [granada/http/oauth2/oauth2.templates](https://github.com/webappsdk/granada/blob/master/Release/include/granada/http/oauth2/oauth2.templates)|
+|oauth2_authorizing_error_template|Load error page, in case, the url is not well formed this HTML will show.|default value in [granada/http/oauth2/oauth2.templates](https://github.com/webappsdk/granada/blob/master/Release/include/granada/http/oauth2/oauth2.templates)|
+|oauth2_logout_template|HTML will show if user manually logout from the auth server..|default value in [granada/http/oauth2/oauth2.templates](https://github.com/webappsdk/granada/blob/master/Release/include/granada/http/oauth2/oauth2.templates)|
 |oauth2_client_id_length|Length of the client id.|16|
 |oauth2_client_value_namespace|Name of the client's value namespace in the storage system.|oauth2.client:value:|
 |oauth2_user_value_namespace|Name of the user's value namespace in the storage system.|oauth2.user:value:|
