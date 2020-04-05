@@ -3,7 +3,7 @@ Granada is a structured layer on top of C++ REST SDK for building server applica
 - Getting started
 	- [Requirements](https://github.com/webappsdk/granada/wiki/Requirements)
 	
-	- [Reference Documentation](https://cookinapps.io/documents/granada/doc/html/annotated.html)
+	- [Reference Documentation](https://github.com/webappsdk/doc/tree/master/granada/html)
 
 	- [Build for Linux and MacOS](https://github.com/webappsdk/granada/wiki/Build-for-Linux-and-MacOS)
 
