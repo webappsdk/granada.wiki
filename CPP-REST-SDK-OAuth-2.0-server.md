@@ -1,8 +1,8 @@
 # C++ REST SDK OAuth 2.0 server
 
-This article proposes an **implementation of an authorization server in C++ using C++ REST SDK (Casablanca) based on the The OAuth 2.0 Authorization Framework specifications** [1].
+This article proposes an **implementation of an authorization server in C++ using C++ REST SDK (Casablanca) based on the The OAuth 2.0 Authorization Framework specifications** [[1](#references)].
 
-*"OAuth defines four grant types: Authorization Code, Implicit, Resource Owner Password Credentials, and Client Credentials. It also provides an extension mechanism for defining additional grant types."* [1] The proposed authorization server in this article implements the first two methods: "Authorization Code Grant" and "Implicit Grant", the other two are not implemented due to use and security reasons.
+*"OAuth defines four grant types: Authorization Code, Implicit, Resource Owner Password Credentials, and Client Credentials. It also provides an extension mechanism for defining additional grant types."* [[1](#references)] The proposed authorization server in this article implements the first two methods: "Authorization Code Grant" and "Implicit Grant", the other two are not implemented due to use and security reasons.
 
 I present two coded examples one using native C++ objects to store data and another using Redis data structure server. The first option in my opinion must only be used for testing purposes, I strongly recommend the use of Redis.
 
@@ -43,7 +43,7 @@ In the example case above we have introduced what we call roles in the Oauth 2.0
 **Client**: Application requesting access to the user resources.
 **Resource owner**: The user.
 **Authorization server**: The server issuing access tokens to the client after successfully authenticating the resource owner and obtaining authorization.
-**Resource server**: The server hosting the protected resources [,the user's resources], capable of accepting and responding to protected resource requests using access tokens. [1]
+**Resource server**: The server hosting the protected resources [,the user's resources], capable of accepting and responding to protected resource requests using access tokens. [[1](#references)]
 
 There are different ways for a user to authorize access to his/her resources to an application. I'm going to present two of them: The Authorization Code Grant and the Implicit Grant. 
 
@@ -51,7 +51,7 @@ There are different ways for a user to authorize access to his/her resources to 
 
 In this pattern client will request a code by the intermediation of the user. Once it has a code the client will be able to request access tokens to access the user's resources.
 
-The authorization code provides a few important security benefits, such as the ability to authenticate the client, as well as the transmission of the access token directly to the client without passing it through the resource owner's user-agent and potentially exposing it to others, including the resource owner.[1] 
+The authorization code provides a few important security benefits, such as the ability to authenticate the client, as well as the transmission of the access token directly to the client without passing it through the resource owner's user-agent and potentially exposing it to others, including the resource owner.[[1](#references)] 
 
 ![Authorization Code Grant Schema](https://github.com/webappsdk/doc/blob/master/granada/resources/img/oauth2-authorization-code-grant.gif)
 *Authorization Code Grant flow.*
@@ -69,7 +69,7 @@ Let's have a look at the parameters in the query string of our URI:
 **client_id**: Unique alphanumeric identifier of the client. It is generated when the client is registered and allowed to use the authorization system.
 **redirect_uri*8: URI where the user is going to be redirected after he/she authorize or denies the client to have access to his/her resources.
 **scope**: Level of access the client ask to have over the user's resources. For example: “scope=msg.select msg.insert msg.update msg.delete” indicates the client wants to have the authorization to read, create, edit and delete user's messages.
-**state**: Random alphanumeric string to prevent CSRF attacks [3, What is a CSRF token and how does it work?]. It has a timeout.
+**state**: Random alphanumeric string to prevent CSRF attacks [[3](#references), [What is a CSRF token and how does it work?](https://cloudunder.io/blog/csrf-token/)]. It has a timeout.
 
 **NOTE**: We don't include a link to the authorization server URL, we include a link to an URL of the application and the application redirects the user to the authorization server, this will prevent the state to timeout.
 
@@ -85,7 +85,7 @@ If the user is not logged into our authorization server an authentication form i
 
 The authorization server validates the request to ensure that all required parameters are present and valid. If the request is valid, the authorization server authenticates the resource owner and obtains an authorization decision (by asking the resource owner or by establishing approval via other means).
 
-When a decision is established, the authorization server directs the user-agent to the provided client redirection URI using an HTTP redirection response, or by other means available to it via the user-agent.[1]
+When a decision is established, the authorization server directs the user-agent to the provided client redirection URI using an HTTP redirection response, or by other means available to it via the user-agent.[[1](#references)]
 
 Once the client has a code (C) it can directly request an access_token to the authorization server (D) making a POST request to "https://cookinapps.io/oauth2/auth" with a body like this one:
 
@@ -115,7 +115,7 @@ At this point the client has access to the user's resources using the received a
 
 ## Implicit Grant
 
-The implicit grant is a simplified authorization code flow optimized for clients implemented in a browser using a scripting language such as JavaScript. In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly.[1]
+The implicit grant is a simplified authorization code flow optimized for clients implemented in a browser using a scripting language such as JavaScript. In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly.[[1](#references)]
 
 ( i ) In the schema and the coded examples I implemented a very basic case of a Javascript application to illustrate the Implicit Grant schema.
 
@@ -133,7 +133,7 @@ The query string parameters passed in the URI are:
 **client_id**: Unique alphanumeric identifier of the client.
 **redirect_uri**: URI where the user is going to be redirected after he/she authorize or denies the client to have access to his/her resources.
 **scope**: The level of access the client wants over the user's resources. For example: “scope=msg.select” indicates the client wants to be authorized to read user's messages.
-**state**: Random alphanumeric string to prevent CSRF attacks [3, What is a CSRF token and how does it work?].
+**state**: Random alphanumeric string to prevent CSRF attacks [[3](#references), [What is a CSRF token and how does it work?](https://cloudunder.io/blog/csrf-token/)].
 
 The user will have to authorize or deny the client (B) (as for an authorization code grant). Once authorized or denied and if the redirect URI is correct the user is redirected to the client with an URI containing the access token (C,D) or an error:
 
@@ -164,7 +164,7 @@ Clients must be registered so they can use our authorization server and get acce
 Typically these are the fields of a client:
 **client_id**: Alphanumeric string unique identifier, never invented by the client, generated by the client registration server.
 **password**: Alphanumeric string, never invented by the client, generated by the client registration server.
-**client_type**: public or confidential. Decided by the client registration server [1, 2.1 Client types].
+**client_type**: public or confidential. Decided by the client registration server [[1](#references), [2.1 Client types](https://tools.ietf.org/html/rfc6749#section-2.1)].
 **application_name**: A description field, given by the client.
 **redirect_uri(s)**: List of URIs that can be used to redirect the user after he/her authorizes the client.
 **roles**: Maximum level of access over the user's resources a client can request. Chosen by the client, limited by the client registration server. A client is authorized to have a limited maximum access to the user's resources, it cannot ask for more access than it can have.
@@ -253,9 +253,9 @@ At this point we have an idea of the authorization flow, the communication clien
 
 ## C++ REST SDK (Casablanca) Integration
 
-The C++ REST SDK is a Microsoft project for cloud-based client-server communication in native code using a modern asynchronous C++ API design. This project aims to help C++ developers connect to and interact with services.[4]
+The C++ REST SDK is a Microsoft project for cloud-based client-server communication in native code using a modern asynchronous C++ API design. This project aims to help C++ developers connect to and interact with services.[[4](#references)]
 
-This article attach an example implementing an OAuth 2.0 server using C++ REST SDK. I recommend having a look at it to have a better understanding of this section.
+This article attach an [example implementing an OAuth 2.0 server using C++ REST SDK](https://github.com/webappsdk/granada/tree/master/Release/samples/granada/oauth2-server). I recommend having a look at it to have a better understanding of this section.
 
 Here I present a schema resuming the entities and flows:
 
@@ -403,7 +403,7 @@ This will delete all the authorizations the user has given to the client with th
 
 ### Resource server
 
-The logic in the resource server is quite simple, once a client send us an access_token via an HTTP request, we have to retrieve the session with the given token, as described in the [session chapter](https://cookinapps.io/2016/06/c++-rest-sdk-oauth-2-0-server/index.html#sessions-chapter) and then allow access or not to the requested user resource.
+The logic in the resource server is quite simple, once a client send us an access_token via an HTTP request, we have to retrieve the session with the given token, as described in the [session chapter](#sessions) and then allow access or not to the requested user resource.
 
 ```
 // retrieve session with given token:
@@ -482,15 +482,15 @@ $: make
 Then execute redis-oauth2-server or oauth2-server as you wish and interact with the server typing http://localhost in your browser.
 
 You must see something like:
-<iframe src="https://www.youtube.com/embed/79uWwx7Lk4k" allowfullscreen="" width="98%" height="480" frameborder="0"></iframe>
+[https://www.youtube.com/embed/79uWwx7Lk4k](https://www.youtube.com/embed/79uWwx7Lk4k)
 
 ## Conclusions
 
-I recommend reading the [The OAuth 2.0 Authorization Framework specifications](https://tools.ietf.org/html/rfc6749) [1] and the [Google Identity Platform](https://developers.google.com/identity/protocols/OAuth2#basicsteps) [2] to pick some ideas.
+I recommend reading the [The OAuth 2.0 Authorization Framework specifications](https://tools.ietf.org/html/rfc6749) [[1](#references)] and the [Google Identity Platform](https://developers.google.com/identity/protocols/OAuth2#basicsteps) [[2](#references)] to pick some ideas.
 
 In the proposed implementation Authorization Grant is done with user credentials, sessions but we could imagine other ways of granting access: for example using certificates.
 
-We may consider varying the sessions' timeout depending on the type of client, that means establishing a difference between clients capable of maintaining the confidentiality of their credentials (confidential clients) and those clients incapable of maintaining the confidentiality of their credentials (e.g., clients executing on the device used by the resource owner, such as an installed native application or a web browser-based application), and incapable of secure client authentication via any other means (public clients). [1, [Client Types](https://tools.ietf.org/html/rfc6749#section-2.1)]
+We may consider varying the sessions' timeout depending on the type of client, that means establishing a difference between clients capable of maintaining the confidentiality of their credentials (confidential clients) and those clients incapable of maintaining the confidentiality of their credentials (e.g., clients executing on the device used by the resource owner, such as an installed native application or a web browser-based application), and incapable of secure client authentication via any other means (public clients). [[1](#references), [Client Types](https://tools.ietf.org/html/rfc6749#section-2.1)]
 
 The reflexion above can be extended to limiting the codes, refresh tokens, client credentials etc. lifetimes.
 
@@ -498,7 +498,7 @@ In the examples I used maps or Redis to store the users' credentials, the sessio
 
 I strongly recommend to use Redis to manage the Oauth 2.0 entities data and sessions.
 
-Oauth 2.0 specifications recommend using redirection and "application/x-www-form-urlencoded" format [1, [Redirection Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2)].
+Oauth 2.0 specifications recommend using redirection and "application/x-www-form-urlencoded" format [[1](#references), [Redirection Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2)].
 
 I used openssl for encryption as it is included in C++ REST SDK projects by default. But I recomend having a look to [crypto++](https://www.cryptopp.com/) or [Botan](http://botan.randombit.net/) libraries.
 
