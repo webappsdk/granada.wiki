@@ -1,6 +1,6 @@
 **Getting started**
 - [Requirements](https://github.com/webappsdk/granada/wiki/Requirements)
-- [Reference Documentation](https://cookinapps.io/documents/granada/doc/html/annotated.html)
+- [Reference Documentation](https://github.com/webappsdk/doc/tree/master/granada/html)
 - [Build for Linux and MacOS](https://github.com/webappsdk/granada/wiki/Build-for-Linux-and-MacOS)
 
 **[Proposed standard structure for C++ REST SDK servers](https://cookinapps.io/2016/04/standard-structure-for-c++-rest-sdk-servers/)**
