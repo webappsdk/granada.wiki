@@ -11,7 +11,7 @@ Granada is a structured layer on top of C++ REST SDK for building server applica
 
 - Using granada library
 
-	- [Sessions in C++ REST SDK](https://cookinapps.io/2016/04/c++-rest-sdk-sessions/)
+	- [Sessions in C++ REST SDK](https://github.com/webappsdk/granada/wiki/Sessions-in-CPP-REST-SDK)
 
 	- [OAuth 2.0 server in C++ REST SDK](https://cookinapps.io/2016/06/c++-rest-sdk-oauth-2-0-server/)
 
