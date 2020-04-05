@@ -264,7 +264,7 @@ Here I present a schema resuming the entities and flows:
 
 ### Classes
 
-**OAuth2Controller**: Receives the authorizations requests from clients, redirects the users back to the client's URI, deliver codes, access_tokens, refresh_tokens to the clients. The controller can also give information about the clients authorized by the users, and allows a user to remove his/her given authorizations. This controller also allows a user to logout from the authorization server. Reference Documentation.
+**OAuth2Controller**: Receives the authorizations requests from clients, redirects the users back to the client's URI, deliver codes, access_tokens, refresh_tokens to the clients. The controller can also give information about the clients authorized by the users, and allows a user to remove his/her given authorizations. This controller also allows a user to logout from the authorization server. [Reference Documentation](https://github.com/webappsdk/doc/tree/master/granada/html/classgranada_1_1http_1_1controller_1_1_o_auth2_controller.html).
 
 **OAuth2Parameters**: Used for containing the request or response parameters such as grant_type, access_token, client_id, state, scope... Has some parsing functions to parse URIs with the parameters and anothers to encode them like:
 
@@ -285,7 +285,7 @@ or JSON like:
 
 [Reference documentation](https://github.com/webappsdk/doc/tree/master/granada/html/classgranada_1_1http_1_1controller_1_1_o_auth2_controller.html)
 
-**OAuth2Entity**: Mother class of OAuth2Client, OAuth2User, OAuth2Code and OAuth2Authorization. Reference documentation.
+**OAuth2Entity**: Mother class of OAuth2Client, OAuth2User, OAuth2Code and OAuth2Authorization. [Reference documentation](https://github.com/webappsdk/doc/tree/master/granada/html/classgranada_1_1http_1_1oauth2_1_1_o_auth2_entity.html).
 
 **OAuth2Client**: Class representing the third party application that request access to the user resources.
 
@@ -403,7 +403,7 @@ This will delete all the authorizations the user has given to the client with th
 
 ### Resource server
 
-The logic in the resource server is quite simple, once a client send us an access_token via an HTTP request, we have to retrieve the session with the given token, as described in the session chapter and then allow access or not to the requested user resource.
+The logic in the resource server is quite simple, once a client send us an access_token via an HTTP request, we have to retrieve the session with the given token, as described in the [session chapter](https://cookinapps.io/2016/06/c++-rest-sdk-oauth-2-0-server/index.html#sessions-chapter) and then allow access or not to the requested user resource.
 
 ```
 // retrieve session with given token:
@@ -429,9 +429,9 @@ if (session.roles()->Is(“msg.select”)){
 
 ### Server configuration properties
 
-Thanks to server properties, we can configure the lengths of the tokens, codes, timeouts etc. This values can be customized using the server configuration file. If no value provided for a property a default value is taken from granada/defaults.dat.
+Thanks to server properties, we can configure the lengths of the tokens, codes, timeouts etc. This values can be customized using the server configuration file. If no value provided for a property a default value is taken from [granada/defaults.dat](https://github.com/webappsdk/granada/blob/master/Release/include/granada/defaults.dat).
 
-(i) You will find a configuration file in the example
+(i) You will find a configuration file in the [example](https://github.com/webappsdk/granada/blob/master/Release/samples/granada/oauth2-server/server.conf)
 Example:
 
 ```
@@ -447,4 +447,21 @@ oauth2_authorizing_error_template=www/error.html
 ```
 
 Properties that can be configured and default values taken if no custom value is found:
+
+|Property name|Description|Default value|
+|--- |--- |--- |
+|oauth2_authorize_uri|Sub URI of authorization, example: authorize in that case the full URL for authorization will be my-domain.com/oauth2/authorize|auth|
+|oauth2_logout_uri|Sub URI of logout user from authorization server, example: logout in that case the full URL for authorization will be my-domain.com/oauth2/logout|logout|
+|oauth2_info_uri|Sub URI of info user from authorization server, example: info in that case the full URL for authorization will be my-domain.com/oauth2/info|info|
+|oauth2_authorizing_login_template|HTML to show in case the user is not already logged in our auth server,|default value in granada/http/oauth2/oauth2.templates|
+|oauth2_authorizing_message_template|Shown in case the user is already logged in our auth server, we don't ask the user it's credentials, instead we show one button for authorizing the client and another for denying authorization|default value in granada/http/oauth2/oauth2.templates|
+|oauth2_authorizing_error_template|Load error page, in case, the url is not well formed this HTML will show.|default value in granada/http/oauth2/oauth2.templates|
+|oauth2_logout_template|HTML will show if user manually logout from the auth server..|default value in granada/http/oauth2/oauth2.templates|
+|oauth2_client_id_length|Length of the client id.|16|
+|oauth2_client_value_namespace|Name of the client's value namespace in the storage system.|oauth2.client:value:|
+|oauth2_user_value_namespace|Name of the user's value namespace in the storage system.|oauth2.user:value:|
+|oauth2_code_length|Length of the code.|64|
+|oauth2_code_value_namespace|Name of the code's value namespace in the storage system.|oauth2.code:value:|
+|oauth2_use_refresh_token|If true when client request an access token a refresh token is also delivered.|false|
+|oauth2_authorization_namespace|Name of the OAuth 2.0 authorization namespace in the storage system.|oauth2.authorization:|
 
