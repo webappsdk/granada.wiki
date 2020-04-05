@@ -7,7 +7,7 @@
 
 **Using granada library**
 - [Sessions in C++ REST SDK](https://github.com/webappsdk/granada/wiki/Sessions-in-CPP-REST-SDK)
-- [OAuth 2.0 server in C++ REST SDK](https://cookinapps.io/2016/06/c++-rest-sdk-oauth-2-0-server/)
+- [OAuth 2.0 server in C++ REST SDK](https://github.com/webappsdk/granada/wiki/CPP-REST-SDK-OAuth-2.0-server)
 - [Event-Driven C++ Plug-in Framework](https://github.com/webappsdk/granada/wiki/Event-Driven-Cpp-Plug-in-Framework)
 - [Cache Drivers: Data storage access](https://github.com/webappsdk/granada/wiki/Cache-Drivers)
 - [Utils](https://github.com/webappsdk/granada/wiki/Utils)
