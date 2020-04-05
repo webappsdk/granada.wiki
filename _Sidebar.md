@@ -3,7 +3,7 @@
 - [Reference Documentation](https://github.com/webappsdk/doc/tree/master/granada/html)
 - [Build for Linux and MacOS](https://github.com/webappsdk/granada/wiki/Build-for-Linux-and-MacOS)
 
-**[Proposed standard structure for C++ REST SDK servers](https://cookinapps.io/2016/04/standard-structure-for-c++-rest-sdk-servers/)**
+**[Proposed standard structure for C++ REST SDK servers](https://github.com/webappsdk/granada/wiki/Standard-structure-for-CPP-REST-SDK-servers)**
 
 **Using granada library**
 - [Sessions in C++ REST SDK](https://github.com/webappsdk/granada/wiki/Sessions-in-CPP-REST-SDK)
