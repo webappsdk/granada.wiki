@@ -51,7 +51,7 @@ There are different ways for a user to authorize access to his/her resources to 
 
 In this pattern client will request a code by the intermediation of the user. Once it has a code the client will be able to request access tokens to access the user's resources.
 
-The authorization code provides a few important security benefits, such as the ability to authenticate the client, as well as the transmission of the access token directly to the client without passing it through the resource owner's user-agent and potentially exposing it to others, including the resource owner.[[1](#references)] 
+*The authorization code provides a few important security benefits, such as the ability to authenticate the client, as well as the transmission of the access token directly to the client without passing it through the resource owner's user-agent and potentially exposing it to others, including the resource owner.*[[1](#references)] 
 
 ![Authorization Code Grant Schema](https://github.com/webappsdk/doc/blob/master/granada/resources/img/oauth2-authorization-code-grant.gif)
 *Authorization Code Grant flow.*
@@ -83,9 +83,9 @@ If the user is not logged into our authorization server an authentication form i
 
  After the user authorizes or not the client, the user is redirected to the redirect_uri if the given URI is correct, if it is not no redirection will happen.
 
-The authorization server validates the request to ensure that all required parameters are present and valid. If the request is valid, the authorization server authenticates the resource owner and obtains an authorization decision (by asking the resource owner or by establishing approval via other means).
+*The authorization server validates the request to ensure that all required parameters are present and valid. If the request is valid, the authorization server authenticates the resource owner and obtains an authorization decision (by asking the resource owner or by establishing approval via other means).
 
-When a decision is established, the authorization server directs the user-agent to the provided client redirection URI using an HTTP redirection response, or by other means available to it via the user-agent.[[1](#references)]
+When a decision is established, the authorization server directs the user-agent to the provided client redirection URI using an HTTP redirection response, or by other means available to it via the user-agent.*[[1](#references)]
 
 Once the client has a code (C) it can directly request an access_token to the authorization server (D) making a POST request to "https://cookinapps.io/oauth2/auth" with a body like this one:
 
@@ -115,7 +115,7 @@ At this point the client has access to the user's resources using the received a
 
 ## Implicit Grant
 
-The implicit grant is a simplified authorization code flow optimized for clients implemented in a browser using a scripting language such as JavaScript. In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly.[[1](#references)]
+*The implicit grant is a simplified authorization code flow optimized for clients implemented in a browser using a scripting language such as JavaScript. In the implicit flow, instead of issuing the client an authorization code, the client is issued an access token directly.*[[1](#references)]
 
 ( i ) In the schema and the coded examples I implemented a very basic case of a Javascript application to illustrate the Implicit Grant schema.
 
@@ -253,7 +253,7 @@ At this point we have an idea of the authorization flow, the communication clien
 
 ## C++ REST SDK (Casablanca) Integration
 
-The C++ REST SDK is a Microsoft project for cloud-based client-server communication in native code using a modern asynchronous C++ API design. This project aims to help C++ developers connect to and interact with services.[[4](#references)]
+*The C++ REST SDK is a Microsoft project for cloud-based client-server communication in native code using a modern asynchronous C++ API design. This project aims to help C++ developers connect to and interact with services.*[[4](#references)]
 
 This article attach an [example implementing an OAuth 2.0 server using C++ REST SDK](https://github.com/webappsdk/granada/tree/master/Release/samples/granada/oauth2-server). I recommend having a look at it to have a better understanding of this section.
 
