@@ -465,3 +465,55 @@ Properties that can be configured and default values taken if no custom value is
 |oauth2_use_refresh_token|If true when client request an access token a refresh token is also delivered.|false|
 |oauth2_authorization_namespace|Name of the OAuth 2.0 authorization namespace in the storage system.|oauth2.authorization:|
 
+## Example
+
+Code: [here](https://github.com/webappsdk/granada/tree/master/Release/samples/granada/oauth2-server).
+- The server using [Redis](http://redis.io/) uses Alex Nekipelov [Redis client library](https://github.com/nekipelov/redisclient).
+- I used openssl for encryption as it is included in C++ REST SDK projects by default.
+- You have to include [granada library](https://github.com/webappsdk/granada). It contains the OAuth 2.0 classes, OAuth 2.0 Controller class, default values, Session classes, Cryptographs and Cache drivers to access storage systems. Granada is built on top of C++ REST SDK, it proposes a typed structure for C++ REST SDK server applications, implements sessions, and utils to deal with data.
+
+I used cmake to build the examples:
+
+```
+$: cmake .
+$: make
+```
+
+Then execute redis-oauth2-server or oauth2-server as you wish and interact with the server typing http://localhost in your browser.
+
+You must see something like:
+<iframe src="https://www.youtube.com/embed/79uWwx7Lk4k" allowfullscreen="" width="98%" height="480" frameborder="0"></iframe>
+
+## Conclusions
+
+I recommend reading the [The OAuth 2.0 Authorization Framework specifications](https://tools.ietf.org/html/rfc6749) [1] and the [Google Identity Platform](https://developers.google.com/identity/protocols/OAuth2#basicsteps) [2] to pick some ideas.
+
+In the proposed implementation Authorization Grant is done with user credentials, sessions but we could imagine other ways of granting access: for example using certificates.
+
+We may consider varying the sessions' timeout depending on the type of client, that means establishing a difference between clients capable of maintaining the confidentiality of their credentials (confidential clients) and those clients incapable of maintaining the confidentiality of their credentials (e.g., clients executing on the device used by the resource owner, such as an installed native application or a web browser-based application), and incapable of secure client authentication via any other means (public clients). [1, [Client Types](https://tools.ietf.org/html/rfc6749#section-2.1)]
+
+The reflexion above can be extended to limiting the codes, refresh tokens, client credentials etc. lifetimes.
+
+In the examples I used maps or Redis to store the users' credentials, the sessions and the users' data, but we may want to use another storage system. In this case we will have to create a [cache driver](https://github.com/webappsdk/doc/tree/master/granada/html/classgranada_1_1cache_1_1_cache_handler.html) and create a session, session handler and session roles that will store their data using the new driver.
+
+I strongly recommend to use Redis to manage the Oauth 2.0 entities data and sessions.
+
+Oauth 2.0 specifications recommend using redirection and "application/x-www-form-urlencoded" format [1, [Redirection Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2)].
+
+I used openssl for encryption as it is included in C++ REST SDK projects by default. But I recomend having a look to [crypto++](https://www.cryptopp.com/) or [Botan](http://botan.randombit.net/) libraries.
+
+### Security:
+Do not use third party scripts in the redirection endpoint, when information is passed through the URI make sure no third party scripts are executed.
+
+The URL used when authenticating a user should be accessible over SSL, and HTTP connections should be refused.
+
+CSRF attacks: Use state parameter to prevent Cross-site request forgery attacks [3].
+
+Read about security considerations: [https://tools.ietf.org/html/rfc6749#section-10](https://tools.ietf.org/html/rfc6749#section-10)
+
+## References
+
+1. The OAuth 2.0 Authorization Framework [https://tools.ietf.org/html/rfc6749](https://tools.ietf.org/html/rfc6749)
+2. Google Identity Platform [https://developers.google.com/identity/protocols/OAuth2#basicsteps](https://developers.google.com/identity/protocols/OAuth2#basicsteps)
+3. What is a CSRF token and how does it work? [https://cloudunder.io/blog/csrf-token/](https://cloudunder.io/blog/csrf-token/)
+4. C++ REST SDK [https://github.com/Microsoft/cpprestsdk](https://github.com/Microsoft/cpprestsdk)
